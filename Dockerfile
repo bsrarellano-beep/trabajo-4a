@@ -1,6 +1,8 @@
 # Usar una imagen oficial de Python en su versión Alpine (extremadamente liviana)
 FROM python:3.14-alpine
 
+LABEL org.opencontainers.image.source="https://github.com/bsrarellano-beep/trabajo-4a"
+
 # Establecer el directorio de trabajo dentro del contenedor
 WORKDIR /app
 
