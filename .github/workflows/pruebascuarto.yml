@@ -35,9 +35,9 @@ jobs:
     - name: Construir imagen de docker
       run: docker build -t ghcr.io/bsrarellano-beep/trabajo-4a:1.0.0 .
 
-    # 6. Login a github - se debe crear la variable o secret steve
+    # 6. Login a github registry usando el token del workflow
     - name: Login en Github registry
-      run: echo "${{ secrets.steve }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
     # 7. Publicar la imagen creada
     - name: Publicar la imagen
